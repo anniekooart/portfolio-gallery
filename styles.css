@@ -729,81 +729,11 @@ body.page-leaving {
   }
 }
 
-/* ---------- Psyched to Move multi-image slider ---------- */
-
-.psyched-slider .design-slider-viewport {
-  aspect-ratio: 16 / 10;
-}
-
-.psyched-slider .psyched-slide-page {
-  padding: 12px 8px;
-}
-
-.psyched-slide-grid {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  align-items: center;
-  justify-content: center;
-  gap: 28px;
-}
-
-.psyched-slide-grid-three {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.psyched-slide-grid-two {
-  grid-template-columns: repeat(2, minmax(0, 0.84fr));
-}
-
-.psyched-slide-grid img {
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  display: block;
-  object-fit: contain;
-}
-
+/* Psyched to Move: extra room for the portrait banner on phones. */
 @media (max-width: 760px) {
   .psyched-slider .design-slider-viewport {
     aspect-ratio: 4 / 5;
   }
-
-  .psyched-slider .psyched-slide-page {
-    padding: 4px;
-  }
-
-  .psyched-slide-grid {
-    gap: 12px;
-  }
-
-  .psyched-slide-grid-two {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* ---------- Psyched to Move: mobile one-image slider ---------- */
-.psyched-slider-mobile {
-  display: none;
-}
-
-@media (max-width: 760px) {
-  /* Keep the existing grouped 3-up / 2-up Psyched slider exactly as-is on desktop,
-     but replace it with a one-image-per-slide version on mobile. */
-  .psyched-slider:not(.psyched-slider-mobile) {
-    display: none;
-  }
-
-  .psyched-slider-mobile {
-    display: block;
-  }
-
-  .psyched-slider-mobile .design-slider-viewport {
-    /* Match the mobile height used by the Majestic and Specimen Guide sliders. */
-    aspect-ratio: 4 / 3;
-  }
-
 }
 
 /* ---------- Sticky navigation + desktop slider fit update ---------- */
@@ -849,17 +779,6 @@ body.page-leaving {
   .site-header.is-scrolled {
     min-height: 0;
     padding: 14px 28px;
-  }
-}
-
-/* ---------- Psyched flyer slider: desktop spacing matched to other wide sliders ---------- */
-@media (min-width: 761px) {
-  .psyched-slider:not(.psyched-slider-mobile) .design-slider-viewport {
-    aspect-ratio: 5 / 2;
-  }
-
-  .psyched-slider:not(.psyched-slider-mobile) .psyched-slide-page {
-    padding: 0 8px;
   }
 }
 
