@@ -16,8 +16,6 @@
 
 :root {
   --page-pad-x: 20px;
-  --grid-gap: 10px;
-  --thumb-ratio: 1 / 1;
 }
 
 * { box-sizing: border-box; }
@@ -28,6 +26,7 @@ body {
   color: #111;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
+  animation: pageFadeIn .36s ease both;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -142,51 +141,31 @@ a { color: inherit; text-decoration: none; }
   transition: transform .22s ease, opacity .22s ease;
 }
 
-
-/* Thumbnail crop alignment tuned to match the reference screenshot */
-
-/* Individual square-crop positioning */
-/* Individual thumbnail crop controls — edit either percentage to reposition */
+/* Individual thumbnail crop controls — edit either percentage to reposition. */
 /* 1. Summer Reading */
 .project:nth-child(1) img { object-position: 50% 89%; }
-/* 2. The Swing */
-.project:nth-child(2) img { object-position: 50% 50%; }
 /* 3. Daji */
 .project:nth-child(3) img { object-position: 50% 5%; }
 /* 4. Shadow Puppet */
 .project:nth-child(4) img { object-position: 49.5% 50%; }
-/* 5. Concept Illustration */
-.project:nth-child(5) img { object-position: 50% 50%; }
 /* 6. Isometric */
-.project:nth-child(7) img { object-position: 50% 0%; }
-/* 7. Yingge Dance */
 .project:nth-child(6) img { object-position: 48% 50%; }
+/* 7. Yingge Dance */
+.project:nth-child(7) img { object-position: 50% 0%; }
 /* 8. Blue Boy */
 .project:nth-child(8) img { object-position: 50% 20%; }
-/* 9. Lemur */
-.project:nth-child(9) img { object-position: 50% 50%; }
 /* 10. Girl and Cat */
 .project:nth-child(10) img { object-position: 50% 60%; }
 /* 11. Haven Orange Milk Chocolate */
 .project:nth-child(11) img { object-position: 50% 83%; }
 /* 12. Masks */
 .project:nth-child(12) img { object-position: 50% 40%; }
-/* 13. Corpse Driving */
-.project:nth-child(13) img { object-position: 50% 50%; }
-/* 14. Prison */
-.project:nth-child(14) img { object-position: 50% 50%; }
-/* 15. Space Conveyor */
-.project:nth-child(15) img { object-position: 50% 50%; }
 /* 16. White Snake */
 .project:nth-child(16) img { object-position: 50% 35%; }
 /* 17. Picnic */
 .project:nth-child(17) img { object-position: 0% 50%; }
-/* 18. Woody Guthrie */
-.project:nth-child(18) img { object-position: 50% 50%; }
 /* 19. Dragon Etching */
 .project:nth-child(19) img { object-position: 50% 45%; }
-/* 20. Fox Spirit */
-.project:nth-child(20) img { object-position: 50% 50%; }
 
 .project:hover img {
   transform: scale(1.012);
@@ -304,15 +283,11 @@ footer {
 
 body.viewer-open { overflow: hidden; }
 
-
 body.viewer-open .mobile-menu-toggle {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
-
-
-
 
 @media (max-width: 1100px) {
   .site-header {
@@ -335,7 +310,6 @@ body.viewer-open .mobile-menu-toggle {
 
   .gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
   }
 }
 
@@ -343,50 +317,9 @@ body.viewer-open .mobile-menu-toggle {
   :root {
     --page-pad-x: 14px;
   }
-
-  .brand {
-    font-size: 40px;
-    line-height: .88;
-  }
-
-  .nav {
-    width: 100%;
-    margin-left: 0;
-    gap: 14px 18px;
-    flex-wrap: wrap;
-    font-size: 13px;
-    align-items: flex-end;
-  }
-
-  .work {
-    padding-left: 16px;
-    padding-right: 16px;
-    padding-bottom: 60px;
-  }
-
-  .gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
-  }
-
-  .viewer {
-    padding: 50px 14px 42px;
-  }
-
-  .viewer-figure img {
-    max-width: 96vw;
-    max-height: calc(100vh - 110px);
-  }
-
-  .viewer-arrow { display: none; }
 }
-
 
 /* ---------- Page fade transitions ---------- */
-body {
-  animation: pageFadeIn .36s ease both;
-}
-
 body.page-leaving {
   opacity: 0;
   transition: opacity .28s ease;
@@ -556,11 +489,6 @@ body.page-leaving {
     padding-bottom: 60px;
   }
 
-  .gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
-  }
-
   .viewer {
     padding: 54px 18px 42px;
   }
@@ -587,7 +515,8 @@ body.page-leaving {
 }
 
 /* ---------- Design page image sliders ---------- */
-.design-page {
+.design-page,
+.books-page {
   padding: 0 65px 110px;
 }
 
@@ -697,7 +626,8 @@ body.page-leaving {
 }
 
 @media (max-width: 760px) {
-  .design-page {
+  .design-page,
+  .books-page {
     padding: 0 18px 80px;
   }
 
@@ -710,10 +640,6 @@ body.page-leaving {
   .design-slider {
     width: 100%;
     padding: 0 48px 38px;
-  }
-
-  .design-slider-viewport {
-    aspect-ratio: 4 / 3;
   }
 
   .design-slider-arrow {
@@ -742,7 +668,7 @@ body.page-leaving {
 .design-slider-wide {
   width: min(100%, 1200px);
   margin: 82px auto 0;
-  padding-bottom: 0;
+  padding-bottom: 46px;
 }
 
 .design-slider-swipe .design-slider-viewport {
@@ -770,10 +696,6 @@ body.page-leaving {
   transition: none;
 }
 
-.design-slider-swipe .design-slide img {
-  object-fit: contain;
-}
-
 .design-slider-swipe .design-slider-arrow {
   top: 50%;
 }
@@ -783,6 +705,7 @@ body.page-leaving {
     margin-top: 68px;
     padding-left: 52px;
     padding-right: 52px;
+    padding-bottom: 42px;
   }
 
   .design-slider-swipe .design-slider-viewport {
@@ -793,40 +716,20 @@ body.page-leaving {
   .design-slider-swipe .design-slider-next { right: 0; }
 }
 
-/* Majestic slider: reserve space below the image for navigation dots */
-.design-slider-wide {
-  padding-bottom: 46px;
-}
-
-@media (max-width: 760px) {
-  .design-slider-wide {
-    padding-bottom: 42px;
-  }
-}
-
-
-/* Desktop: slightly smaller wide sliders; mobile rules remain unchanged */
-@media (min-width: 761px) {
-  .design-slider-wide {
-    width: min(92%, 1080px);
-  }
-}
-
-/* Akkurat specimen slider spacing */
-.specimen-slider {
+/* Akkurat specimen and Psyched to Move slider spacing */
+.specimen-slider,
+.psyched-slider {
   margin-top: 76px;
 }
 
 @media (max-width: 760px) {
-  .specimen-slider {
+  .specimen-slider,
+  .psyched-slider {
     margin-top: 68px;
   }
 }
 
 /* ---------- Psyched to Move multi-image slider ---------- */
-.psyched-slider {
-  margin-top: 76px;
-}
 
 .psyched-slider .design-slider-viewport {
   aspect-ratio: 16 / 10;
@@ -863,10 +766,6 @@ body.page-leaving {
 }
 
 @media (max-width: 760px) {
-  .psyched-slider {
-    margin-top: 68px;
-  }
-
   .psyched-slider .design-slider-viewport {
     aspect-ratio: 4 / 5;
   }
@@ -877,10 +776,6 @@ body.page-leaving {
 
   .psyched-slide-grid {
     gap: 12px;
-  }
-
-  .psyched-slide-grid-three {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .psyched-slide-grid-two {
@@ -902,7 +797,6 @@ body.page-leaving {
 
   .psyched-slider-mobile {
     display: block;
-    margin-top: 68px;
   }
 
   .psyched-slider-mobile .design-slider-viewport {
@@ -910,11 +804,6 @@ body.page-leaving {
     aspect-ratio: 4 / 3;
   }
 
-  .psyched-slider-mobile .design-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
 }
 
 /* ---------- Sticky navigation + desktop slider fit update ---------- */
@@ -945,21 +834,13 @@ body.page-leaving {
     width: min(90%, 1280px);
   }
 
-  .design-slider-grid .design-slider-viewport {
-    max-height: calc(100vh - 190px);
-  }
-
   .design-slider-wide {
     width: min(86%, 940px);
   }
 
+  .design-slider-grid .design-slider-viewport,
   .design-slider-wide .design-slider-viewport {
     max-height: calc(100vh - 190px);
-  }
-
-  .design-slider-wide .design-slide img,
-  .design-slider-grid .design-slide img {
-    object-fit: contain;
   }
 }
 
@@ -971,17 +852,8 @@ body.page-leaving {
   }
 }
 
-
-
-
-
 /* ---------- Psyched flyer slider: desktop spacing matched to other wide sliders ---------- */
 @media (min-width: 761px) {
-  .psyched-slider:not(.psyched-slider-mobile) {
-    margin-top: 76px;
-    padding-bottom: 46px;
-  }
-
   .psyched-slider:not(.psyched-slider-mobile) .design-slider-viewport {
     aspect-ratio: 5 / 2;
   }
@@ -990,7 +862,6 @@ body.page-leaving {
     padding: 0 8px;
   }
 }
-
 
 /* ---------- Desktop social icon sizing/alignment ---------- */
 @media (min-width: 761px) {
@@ -1019,10 +890,6 @@ body.page-leaving {
 }
 
 /* ---------- Books: RED image slider ---------- */
-.books-page {
-  padding: 0 65px 110px;
-}
-
 .book-slider {
   margin-left: auto;
   margin-right: auto;
@@ -1057,10 +924,6 @@ body.page-leaving {
 }
 
 @media (max-width: 760px) {
-  .books-page {
-    padding: 0 18px 80px;
-  }
-
   .book-slider .design-slider-viewport {
     aspect-ratio: 4 / 3;
   }
@@ -1116,9 +979,6 @@ body.page-leaving {
   padding: 0;
   cursor: zoom-in;
   overflow: hidden;
-}
-
-.book-photo {
   aspect-ratio: 4 / 3;
 }
 
@@ -1134,11 +994,9 @@ body.page-leaving {
     /* Match the mobile slider's full outer width, including the arrow gutters. */
     width: 100%;
     margin-top: 34px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 }
-
 
 /* ---------- Remove slider focus outline + mobile hamburger position ---------- */
 .design-slider:focus,
@@ -1154,7 +1012,6 @@ body.page-leaving {
   }
 }
 
-
 /* ---------- Books: horizontally pannable panorama ---------- */
 .book-panorama {
   margin-top: 76px;
@@ -1167,8 +1024,9 @@ body.page-leaving {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
-  overflow-x: auto;
+  overflow-x: scroll;
   overflow-y: hidden;
+  padding-bottom: 2px;
   background: #fff;
   scrollbar-width: auto;
   -webkit-overflow-scrolling: touch;
@@ -1192,7 +1050,6 @@ body.page-leaving {
 .book-panorama-viewport::-webkit-scrollbar-thumb:hover {
   background: #8f8f8f;
 }
-
 
 .book-panorama-viewport img {
   display: block;
@@ -1230,14 +1087,6 @@ body.page-leaving {
   .book-panorama .design-slider-next { right: 0; }
 }
 
-
-/* Panorama scrollbar visibility */
-.book-panorama-viewport {
-  overflow-x: scroll;
-  padding-bottom: 2px;
-}
-
-
 /* ---------- Books panorama: zoom/lightbox trigger ---------- */
 .book-panorama-zoom.project {
   appearance: none;
@@ -1267,7 +1116,6 @@ body.page-leaving {
   transform: none;
   opacity: 1;
 }
-
 
 /* Finished accordion book photograph beneath the panorama */
 .book-panorama-photo.project {

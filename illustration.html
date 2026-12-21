@@ -4,108 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Illustration — Annie Koo</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="canonical" href="index.html">
+  <script>location.replace("index.html" + location.search + location.hash);</script>
+  <noscript><meta http-equiv="refresh" content="0; url=index.html"></noscript>
 </head>
-<body class="page-enter">
-<header class="site-header">
-  <a class="brand" href="illustration.html">Annie Koo</a>
-
-  <nav class="nav" aria-label="Main navigation">
-    <a class="active" href="illustration.html">Illustration</a>
-    <a class="" href="design.html">Design</a>
-    <a class="" href="books.html">Books</a>
-    <a class="" href="contact.html">About / Contact</a>
-
-    <a class="social linkedin" href="https://www.linkedin.com/in/annie-koo-587b91424" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
-    <a class="social instagram" href="https://www.instagram.com/anniessance?stkn=NTc4MTIwNjQ2YQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="4.5"
-              fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <circle cx="12" cy="12" r="4.1"
-                fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <circle cx="17.4" cy="6.8" r="1.05" fill="currentColor"/>
-      </svg>
-    </a>
-  </nav>
-</header>
-<main>
-  <section class="work" aria-label="Illustration portfolio">
-    <div class="gallery">
-      <button class="project" type="button" data-full="assets/summer-reading.jpg" data-title="Summer Reading">
-        <img src="assets/summer-reading.jpg" alt="Summer Reading">
-      </button>
-      <button class="project" type="button" data-full="assets/the-swing.png" data-title="The Swing">
-        <img src="assets/the-swing.png" alt="The Swing">
-      </button>
-      <button class="project" type="button" data-full="assets/daji.png" data-title="Daji">
-        <img src="assets/daji.png" alt="Daji">
-      </button>
-      <button class="project" type="button" data-full="assets/shadow-puppet.png" data-title="Shadow Puppet">
-        <img src="assets/shadow-puppet.png" alt="Shadow Puppet">
-      </button>
-
-      <button class="project" type="button" data-full="assets/concept-illustration.jpg" data-title="Concept Illustration">
-        <img src="assets/concept-illustration.jpg" alt="Concept Illustration">
-      </button>
-      <button class="project" type="button" data-full="assets/isometric.jpg" data-title="Isometric">
-        <img src="assets/isometric.jpg" alt="Isometric">
-        </button>
-      <button class="project" type="button" data-full="assets/yingge-dance.png" data-title="Yingge Dance">
-        <img src="assets/yingge-dance.png" alt="Yingge Dance">
-      </button>
-      <button class="project" type="button" data-full="assets/blue-boy.png" data-title="Blue Boy">
-        <img src="assets/blue-boy.png" alt="Blue Boy">
-      </button>
-      <button class="project" type="button" data-full="assets/lemur.png" data-title="Lemur">
-        <img src="assets/lemur.png" alt="Lemur">
-      </button>
-      <button class="project" type="button" data-full="assets/girl-and-cat.jpg" data-title="Girl and Cat">
-        <img src="assets/girl-and-cat.jpg" alt="Girl and Cat">
-      </button>
-      <button class="project" type="button" data-full="assets/haven-orange-milk-chocolate.jpeg" data-title="Haven Orange Milk Chocolate">
-        <img src="assets/haven-orange-milk-chocolate.jpeg" alt="Haven Orange Milk Chocolate">
-      </button>
-      <button class="project" type="button" data-full="assets/masks.jpg" data-title="Masks">
-        <img src="assets/masks.jpg" alt="Masks">
-      </button>
-      <button class="project" type="button" data-full="assets/corpse-driving.png" data-title="Corpse Driving">
-        <img src="assets/corpse-driving.png" alt="Corpse Driving">
-      </button>
-      <button class="project" type="button" data-full="assets/prison.jpg" data-title="Prison">
-        <img src="assets/prison.jpg" alt="Prison">
-      </button>
-      <button class="project" type="button" data-full="assets/space-conveyor.jpeg" data-title="Space Conveyor">
-        <img src="assets/space-conveyor.jpeg" alt="Space Conveyor">
-      </button>
-      <button class="project" type="button" data-full="assets/white-snake.jpg" data-title="White Snake">
-        <img src="assets/white-snake.jpg" alt="White Snake">
-      </button>
-      <button class="project" type="button" data-full="assets/picnic.jpg" data-title="Picnic">
-        <img src="assets/picnic.jpg" alt="Picnic">
-      </button>
-      <button class="project" type="button" data-full="assets/woody-guthrie.jpeg" data-title="Woody Guthrie">
-        <img src="assets/woody-guthrie.jpeg" alt="Woody Guthrie">
-      </button>
-      <button class="project" type="button" data-full="assets/dragon-etching.jpeg" data-title="Dragon Etching">
-        <img src="assets/dragon-etching.jpeg" alt="Dragon Etching">
-      </button>
-      <button class="project" type="button" data-full="assets/fox-spirit.jpeg" data-title="Fox Spirit">
-        <img src="assets/fox-spirit.jpeg" alt="Fox Spirit">
-      </button>
-    </div>
-  </section>
-
-  <div class="viewer" id="viewer" aria-hidden="true">
-    <button class="viewer-close" id="viewerClose" type="button" aria-label="Close">×</button>
-    <button class="viewer-arrow viewer-prev" id="viewerPrev" type="button" aria-label="Previous image">‹</button>
-    <figure class="viewer-figure">
-      <img id="viewerImage" src="" alt="">
-      <figcaption id="viewerCaption"></figcaption>
-    </figure>
-    <button class="viewer-arrow viewer-next" id="viewerNext" type="button" aria-label="Next image">›</button>
-  </div>
-</main>
-<footer>© <span id="year"></span> Annie Koo</footer>
-<script src="script.js"></script>
+<body>
+  <p><a href="index.html">Continue to the illustration portfolio</a>.</p>
 </body>
 </html>

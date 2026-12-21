@@ -1,29 +1,22 @@
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-/* ---------- Fade between internal pages ---------- */
-const internalPageLinks = [...document.querySelectorAll(
-  'a[href$=".html"]:not([target="_blank"])'
-)];
+const FADE_MS = 280;
+let closeMobileMenu = () => {};
 
-internalPageLinks.forEach((link) => {
-  link.addEventListener('click', (event) => {
-    const href = link.getAttribute('href');
-    if (!href || href.startsWith('#')) return;
+/* One delegated handler covers desktop and dynamically created mobile links. */
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href$=".html"]:not([target="_blank"])');
+  if (!link || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+      link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
 
-    event.preventDefault();
-
-    // Close the mobile menu first if it is open.
-    document.body.classList.remove('mobile-menu-open');
-    const mobileMenu = document.querySelector('.mobile-menu');
-    if (mobileMenu) mobileMenu.classList.remove('is-open');
-
-    document.body.classList.add('page-leaving');
-
-    window.setTimeout(() => {
-      window.location.href = href;
-    }, 280);
-  });
+  event.preventDefault();
+  closeMobileMenu();
+  document.body.classList.add('page-leaving');
+  window.setTimeout(() => {
+    window.location.href = link.href;
+  }, FADE_MS);
 });
 
 /* ---------- Mobile hamburger menu ---------- */
@@ -72,43 +65,21 @@ if (header && desktopNav) {
   mobileMenu.appendChild(socialWrap);
   document.body.appendChild(mobileMenu);
 
-  // Fade internal links created in the mobile menu.
-  [...linksWrap.querySelectorAll('a[href$=".html"]')].forEach((link) => {
-    link.addEventListener('click', (event) => {
-      const href = link.getAttribute('href');
-      if (!href) return;
-      event.preventDefault();
-
-      mobileMenu.classList.remove('is-open');
-      document.body.classList.remove('mobile-menu-open');
-      document.body.classList.add('page-leaving');
-
-      window.setTimeout(() => {
-        window.location.href = href;
-      }, 280);
-    });
-  });
-
-  function openMenu() {
-    mobileMenu.classList.add('is-open');
-    mobileMenu.setAttribute('aria-hidden', 'false');
-    toggle.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('mobile-menu-open');
+  function setMenuOpen(open) {
+    mobileMenu.classList.toggle('is-open', open);
+    mobileMenu.setAttribute('aria-hidden', String(!open));
+    toggle.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('mobile-menu-open', open);
   }
 
-  function closeMenu() {
-    mobileMenu.classList.remove('is-open');
-    mobileMenu.setAttribute('aria-hidden', 'true');
-    toggle.setAttribute('aria-expanded', 'false');
-    document.body.classList.remove('mobile-menu-open');
-  }
+  closeMobileMenu = () => setMenuOpen(false);
 
-  toggle.addEventListener('click', openMenu);
-  close.addEventListener('click', closeMenu);
+  toggle.addEventListener('click', () => setMenuOpen(true));
+  close.addEventListener('click', closeMobileMenu);
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
-      closeMenu();
+      closeMobileMenu();
     }
   });
 }
@@ -170,7 +141,7 @@ if (projects.length && viewer) {
       if (!viewer.classList.contains('is-open')) {
         viewerImage.src = '';
       }
-    }, 280);
+    }, FADE_MS);
   }
 
   projects.forEach((project, index) => {
@@ -205,37 +176,46 @@ const designSliders = [...document.querySelectorAll('[data-slider]')];
 
 designSliders.forEach((designSlider) => {
   const slides = [...designSlider.querySelectorAll('[data-slide]')];
-  const dots = [...designSlider.querySelectorAll('.design-slider-dot')];
+  const dotsWrap = designSlider.querySelector('.design-slider-dots');
   const prev = designSlider.querySelector('.design-slider-prev');
   const next = designSlider.querySelector('.design-slider-next');
   const viewport = designSlider.querySelector('.design-slider-viewport');
   const track = designSlider.querySelector('.design-slide-track');
-  const slideMode = designSlider.dataset.sliderMode === 'slide';
+  const slideMode = designSlider.dataset.sliderMode === 'slide' && track;
   let currentSlide = 0;
   let touchStartX = null;
 
   if (!slides.length) return;
 
+  // Dot count follows slide count, with optional custom accessible labels.
+  const labels = dotsWrap?.dataset.dotLabels?.split('|') || [];
+  const prefix = dotsWrap?.dataset.dotPrefix || 'Show slide';
+  const dots = dotsWrap ? slides.map((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'design-slider-dot';
+    dot.type = 'button';
+    dot.setAttribute('aria-label', labels[i] || `${prefix} ${i + 1}`);
+    dotsWrap.appendChild(dot);
+    return dot;
+  }) : [];
+
   function showSlide(index) {
     currentSlide = (index + slides.length) % slides.length;
 
-    if (slideMode && track) {
+    if (slideMode) {
       track.style.transform = `translateX(-${currentSlide * 100}%)`;
-      slides.forEach((slide, i) => {
-        slide.setAttribute('aria-hidden', i === currentSlide ? 'false' : 'true');
-      });
-    } else {
-      slides.forEach((slide, i) => {
-        const active = i === currentSlide;
-        slide.classList.toggle('is-active', active);
-        slide.setAttribute('aria-hidden', active ? 'false' : 'true');
-      });
     }
+
+    slides.forEach((slide, i) => {
+      const active = i === currentSlide;
+      if (!slideMode) slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', String(!active));
+    });
 
     dots.forEach((dot, i) => {
       const active = i === currentSlide;
       dot.classList.toggle('is-active', active);
-      dot.setAttribute('aria-current', active ? 'true' : 'false');
+      dot.setAttribute('aria-current', String(active));
     });
   }
 
@@ -261,18 +241,16 @@ designSliders.forEach((designSlider) => {
     touchStartX = null;
 
     if (Math.abs(distance) < 45) return;
-    if (distance < 0) showSlide(currentSlide + 1);
-    if (distance > 0) showSlide(currentSlide - 1);
+    showSlide(currentSlide + (distance < 0 ? 1 : -1));
   }, { passive: true });
 
   showSlide(0);
 });
 
 /* ---------- Sticky header behavior ---------- */
-const stickyHeader = document.querySelector('.site-header');
-if (stickyHeader) {
+if (header) {
   const updateStickyHeader = () => {
-    stickyHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+    header.classList.toggle('is-scrolled', window.scrollY > 24);
   };
 
   updateStickyHeader();
@@ -288,25 +266,19 @@ document.querySelectorAll('[data-panorama]').forEach((panorama) => {
 
   if (!viewport) return;
 
-  const panAmount = () => Math.max(240, viewport.clientWidth * 0.72);
+  function pan(direction) {
+    viewport.scrollBy({
+      left: direction * Math.max(240, viewport.clientWidth * 0.72),
+      behavior: 'smooth'
+    });
+  }
 
-  prev?.addEventListener('click', () => {
-    viewport.scrollBy({ left: -panAmount(), behavior: 'smooth' });
-  });
-
-  next?.addEventListener('click', () => {
-    viewport.scrollBy({ left: panAmount(), behavior: 'smooth' });
-  });
+  prev?.addEventListener('click', () => pan(-1));
+  next?.addEventListener('click', () => pan(1));
 
   panorama.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      viewport.scrollBy({ left: -panAmount(), behavior: 'smooth' });
-    }
-    if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      viewport.scrollBy({ left: panAmount(), behavior: 'smooth' });
-    }
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    pan(event.key === 'ArrowLeft' ? -1 : 1);
   });
-
 });
