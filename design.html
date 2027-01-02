@@ -5,6 +5,26 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Design — Annie Koo</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .umma-hero-logo {
+      transform: scale(0.9);
+    }
+
+    /* Desktop: use a compact, centered carousel on the scale of the logo grid. */
+    @media (min-width: 761px) {
+      .site-header {
+        margin-bottom: 0;
+      }
+
+      .umma-slider {
+        width: min(100%, clamp(400px, calc(45% - 24px), 616px));
+      }
+
+      .umma-hero-logo {
+        transform: translateY(-10%) scale(0.72);
+      }
+    }
+  </style>
 </head>
 <body>
 <header class="site-header">
@@ -31,13 +51,13 @@
 
 <main>
   <section class="design-page" aria-label="Design portfolio">
-    <div class="design-slider design-slider-wide design-slider-swipe" style="margin-top: 0; margin-bottom: clamp(48px, 6vw, 76px);" data-slider data-slider-mode="slide" tabindex="0" aria-roledescription="carousel" aria-label="UMMA Health 30th anniversary logo designs">
+    <div class="design-slider design-slider-wide design-slider-swipe umma-slider" style="margin-top: 0; margin-bottom: clamp(48px, 6vw, 76px);" data-slider data-slider-mode="slide" tabindex="0" aria-roledescription="carousel" aria-label="UMMA Health 30th anniversary logo designs">
       <button class="design-slider-arrow design-slider-prev" type="button" aria-label="Previous image">‹</button>
 
       <div class="design-slider-viewport">
         <div class="design-slide-track">
           <div class="design-slide" data-slide aria-hidden="false">
-            <img src="assets/Logo-01.png" alt="UMMA Health 30th anniversary final logo" style="transform: scale(0.9);">
+            <img class="umma-hero-logo" src="assets/Logo-01.png" alt="UMMA Health 30th anniversary final logo">
           </div>
           <div class="design-slide" data-slide aria-hidden="true">
             <img src="assets/Logo-02.png" alt="UMMA Health 30th anniversary logo lockups">
